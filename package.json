@@ -1,0 +1,102 @@
+{
+  "name": "confetti-desktop",
+  "version": "1.0.0",
+  "description": "Desktop confetti application - Press Alt+Z or Option+Z to trigger confetti animation",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux"
+  },
+  "keywords": [
+    "confetti",
+    "animation",
+    "desktop",
+    "electron"
+  ],
+  "author": {
+    "name": "Shimanto Rehman",
+    "email": "shimantorehman@example.com"
+  },
+  "homepage": "https://github.com/shimantorehman/confetti-desktop",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^27.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.shimantorehman.confetti",
+    "productName": "Confetti",
+    "files": [
+      "main.js",
+      "confetti.js",
+      "index.html",
+      "assets/**/*"
+    ],
+    "compression": "maximum",
+    "asar": true,
+    "asarUnpack": [],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "icon": "assets/images/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64"]
+        }
+      ],
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "win": {
+      "icon": "assets/images/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "linux": {
+      "icon": "assets/images/icon.png",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "maintainer": "Shimanto Rehman <shimantorehman@example.com>"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": false,
+      "runAfterFinish": true,
+      "artifactName": "${productName}-${version}-setup.${ext}"
+    },
+    "dmg": {
+      "contents": [
+        {
+          "x": 110,
+          "y": 150
+        },
+        {
+          "x": 240,
+          "y": 150,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ],
+      "window": {
+        "width": 350,
+        "height": 300
+      }
+    }
+  }
+}
+
